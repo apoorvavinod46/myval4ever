@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Suraj & Jaanu</title>
+<style>
+body{margin:0;background:linear-gradient(#ffdde1,#ee9ca7);
+font-family:Comic Sans MS;display:flex;justify-content:center;
+align-items:center;height:100vh;overflow:hidden}
+.card{background:#fff;width:380px;padding:20px;border-radius:24px;
+box-shadow:0 20px 40px rgba(0,0,0,.2);text-align:center;z-index:2}
+button{background:#ff4d6d;color:#fff;border:none;padding:12px 24px;
+border-radius:30px;font-size:16px;margin:6px;cursor:pointer}
+img{width:180px}
+.heart{position:fixed;top:-20px;font-size:20px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.preview{width:100%;height:80px;object-fit:cover;border-radius:10px}
+</style>
+</head>
+<body>
+
+<div class="card" id="app"></div>
+<audio src="music/romantic.mp3" autoplay loop></audio>
+
+<script>
+const NAME="Suraj";
+const DATE="Feb 14";
+const FROM="Jaanu";
+
+const app=document.getElementById("app");
+let step=0, day=0;
+
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart"; h.innerText="💖";
+ h.style.left=Math.random()*100+"vw";
+ h.style.animationDuration=(3+Math.random()*3)+"s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},300);
+
+function render(h){app.innerHTML=h}
+function next(){step++; flow();}
+
+function noMove(btn){
+ btn.style.position="absolute";
+ btn.style.left=Math.random()*260+"px";
+ btn.style.top=Math.random()*260+"px";
+}
+
+function flow(){
+ if(step===0){
+  render(`<h2>Will you be my Valentine? 💖</h2>
+  <img src="gifs/start.gif"><br>
+  <button onclick="step=1;flow()">Yes 💕</button>
+  <button onmouseover="noMove(this)">No 😜</button>`);
+ }
+ if(step===1){
+  render(`<h2>I knew you'd say YES ❤️</h2>
+  <img src="gifs/start.gif">
+  <p><b>LOVE PASS 💖</b><br>
+  Name: ${NAME}<br>Date: ${DATE}<br>
+  Destination: ♾️ Forever<br>Seat: ❤️ My Heart</p>
+  <button onclick="next()">Next</button>`);
+ }
+ if(step===2){showDay();}
+ if(step===3){
+  render(`<h2>My Letter For You 💌</h2>
+  <img src="gifs/letter.gif">
+  <p><b>My Love ❤️</b><br><br>
+  Loving you is the best thing that ever happened to me.<br><br>
+  You make my normal days special and my bad days better.<br><br>
+  I promise to choose you - today tomorrow and forever.<br><br>
+  <b>Forever Yours,<br>${FROM}</b></p>
+  <button onclick="next()">See our memories 📸</button>`);
+ }
+ if(step===4){
+  render(`<h2>Our Memories 💗</h2>
+  <input type="file" multiple accept="image/*" onchange="previewImages(event)"><br><br>
+  <div id="gallery" class="grid"></div>
+  <button onclick="next()">Forever Us ♾️</button>`);
+ }
+ if(step===5){
+  render(`<h2>♾️ I Choose You, Always ♾️</h2>
+  <img src="gifs/forever.gif">`);
+ }
+}
+
+function showDay(){
+ const days=[
+  ["Rose Day 🌹","gifs/rose.gif","Just like this rose, my love grows every day."],
+  ["Propose Day 💍","gifs/propose.gif","I choose you today and always."],
+  ["Chocolate Day 🍫","gifs/chocolate.gif","Life with you is sweet."],
+  ["Teddy Day 🧸","gifs/teddy.gif","You are my comfort."],
+  ["Promise Day 🤝","gifs/promise.gif","I promise forever."],
+  ["Hug Day 🤗","gifs/hug.gif","Your hug fixes everything."],
+  ["Kiss Day 💋","gifs/kiss.gif","Your kiss is magic."],
+  ["Valentine Day 💘","gifs/valentine.gif","You are my forever love."],
+  ["Forever Day ♾️","gifs/forever.gif","This is forever."]
+ ];
+ if(day<9){
+  render(`<h2>${days[day][0]}</h2>
+  <img src="${days[day][1]}">
+  <p>${days[day][2]}</p>
+  <button onclick="day++; showDay()">Next 💞</button>`);
+ } else { next(); }
+}
+
+function previewImages(event){
+ const gallery=document.getElementById("gallery");
+ gallery.innerHTML="";
+ for(const file of event.target.files){
+  const reader=new FileReader();
+  reader.onload=function(e){
+    const img=document.createElement("img");
+    img.src=e.target.result;
+    img.className="preview";
+    gallery.appendChild(img);
+  }
+  reader.readAsDataURL(file);
+ }
+}
+
+flow();
+</script>
+</body>
+</html>
